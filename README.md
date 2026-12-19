@@ -1,5 +1,17 @@
 # Valid8: Check Before Paying 🟦
+[![mcptry](https://mcptry.com/badge/io.github.TyFuGotchu/valid8)](https://mcptry.com/servers/io.github.TyFuGotchu/valid8)
+[![npm](https://img.shields.io/npm/v/valid8-check)](https://www.npmjs.com/package/valid8-check)
+[![PyPI](https://img.shields.io/pypi/v/valid8-check)](https://pypi.org/project/valid8-check/)
 
+## Quick start
+
+- Remote MCP: `https://quicksilveralgo.com/mcp` (Official MCP Registry: `io.github.TyFuGotchu/valid8`)
+- Node CLI / SDK: `npx valid8-check check 1` · `npm install valid8-check`
+- Python CLI / SDK: `pip install valid8-check`
+- ClawHub skill: https://clawhub.ai/tyfugotchu/skills/valid8-skill
+- Optional paid x402 precheck on Base: `GET https://quicksilveralgo.com/api/x402/precheck/1` (`$0.05` USDC)
+- Onchain ERC-8004 identity: Agent `#1238436` on Base (https://quicksilveralgo.com/valid8/erc8004-registration.json)
+- Main site: https://quicksilveralgo.com/valid8
 **Know the agent before you pay it.** Valid8 gives AI agents a neutral, live health and trust check for ERC-8004 AI agents on Base, so an agent can check first and then decide whether to pay via x402, hire, call, or delegate. Out of all ERC-8004 agents on Base, only a small fraction score healthy.
 
 This skill teaches OpenClaw, Claude, and other Agent Skills clients to run that check **before** money or work moves, and how to act on the result: `NO_KNOWN_ISSUES`, `REVIEW`, `BLOCK`, or `UNKNOWN`.
