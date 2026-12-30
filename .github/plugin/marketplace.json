@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Valid8 pre-payment checks for Base x402 payments.",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "valid8",
       "description": "Check an agent or payout address on Base before an x402 payment. Adds the Valid8 MCP server for free health and recipient checks and optional paid payment authorization with a signed receipt.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "Valid8"
       },
