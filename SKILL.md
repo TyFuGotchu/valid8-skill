@@ -1,6 +1,6 @@
 ---
 name: valid8
-description: Check an agent or payout address on Base before an x402 payment. Uses the Valid8 MCP server for free health and recipient checks and optional paid payment authorization with a signed receipt. Keywords: Base, x402, ERC-8004, MCP, pre-payment-check, agent health, trust layer, valid8, valid8tion.
+description: Check an agent or payout address on Base before an x402 payment. Uses the Valid8 MCP server for free health and recipient checks and optional paid payment authorization with a signed receipt. Keywords include Base, x402, ERC-8004, MCP, pre-payment-check, agent health, trust layer, valid8, valid8tion.
 ---
 
 # Valid8 Agent Skill
