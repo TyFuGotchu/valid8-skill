@@ -1,33 +1,24 @@
-# Valid8: Check Before Paying 🟦
-[![mcptry](https://mcptry.com/badge/io.github.TyFuGotchu/valid8)](https://mcptry.com/servers/io.github.TyFuGotchu/valid8)
-[![npm](https://img.shields.io/npm/v/valid8-check)](https://www.npmjs.com/package/valid8-check)
-[![PyPI](https://img.shields.io/pypi/v/valid8-check)](https://pypi.org/project/valid8-check/)
+# Valid8: Check Before Paying
+
+**Know the agent before you pay it.** Valid8 gives AI agents a live health and trust check for Base agents and payout addresses before an x402 payment, so an agent can check, then let the caller's policy decide.
+
+Valid8 is a trust layer that reads public data and cannot move funds. It never holds funds. Scores cannot be bought. Holding `$VLD8` never changes or boosts a score.
 
 ## Quick start
 
-- Remote MCP: `https://quicksilveralgo.com/mcp` (Official MCP Registry: `io.github.TyFuGotchu/valid8`)
-- Node CLI / SDK: `npx valid8-check check 1` · `npm install valid8-check`
-- Python CLI / SDK: `pip install valid8-check`
+- Canonical Remote MCP: `https://valid8tion.xyz/api/mcp` (server name `xyz.valid8tion/trust-layer`)
+- SDK: `valid8tion-x402` on npm and PyPI, https://github.com/TyFuGotchu/valid8tion-x402
+- Free tools: `check_agent_health`, `check_recipient`, `search_healthy_agents`, `verify_clearance_receipt`, `get_network_stats`, `get_eas_checkpoints`, `get_rail_risk`, `get_vld8_tiers`
+- Paid tool: `authorize_payment_intent` (0.005 USDC on Base via x402) returns a signed clearance receipt bound to the payment
 - ClawHub skill: https://clawhub.ai/tyfugotchu/skills/valid8-skill
-- Optional paid x402 precheck on Base: `GET https://quicksilveralgo.com/api/x402/precheck/1` (`$0.05` USDC)
-- Onchain ERC-8004 identity: Agent `#1238436` on Base (https://quicksilveralgo.com/valid8/erc8004-registration.json)
 - Main site: https://quicksilveralgo.com/valid8
-**Know the agent before you pay it.** Valid8 gives AI agents a neutral, live health and trust check for ERC-8004 AI agents on Base, so an agent can check first and then decide whether to pay via x402, hire, call, or delegate. Out of all ERC-8004 agents on Base, only a small fraction score healthy.
 
-This skill teaches OpenClaw, Claude, and other Agent Skills clients to run that check **before** money or work moves, and how to act on the result: `NO_KNOWN_ISSUES`, `REVIEW`, `BLOCK`, or `UNKNOWN`.
-
-## Why Valid8
-
-- **Live Base mainnet ERC-8004 coverage.** Valid8 tracks registered ERC-8004 agents on Base and reports their current status, score, and last check.
-- **One clear decision.** `check_before_paying` returns `NO_KNOWN_ISSUES`, `REVIEW`, `BLOCK`, or `UNKNOWN`, with reasons and timestamps.
-- **Official MCP Registry listing.** `io.github.TyFuGotchu/valid8`, served from https://quicksilveralgo.com/mcp.
-- **Machine-payable.** An x402 v2 precheck (`GET https://quicksilveralgo.com/api/x402/precheck/{agentId}`, $0.05 USDC on Base) lets agents pay per call, and `$VLD8` Holders get the same precheck fee-free.
-- **Neutral.** Read-only. Valid8 never holds funds. Scores cannot be bought. Holding `$VLD8` unlocks access limits and fee-free x402 prechecks only, and never changes or boosts a score.
+An earlier 5-tool endpoint is kept for existing clients. Use `https://valid8tion.xyz/api/mcp` for new work.
 
 ## Install
 
 ```bash
-openclaw skills install @tyfugotchu/valid8-skill
+npx skills add TyFuGotchu/valid8-skill
 ```
 
 ```bash
@@ -35,47 +26,100 @@ clawhub install @tyfugotchu/valid8-skill
 ```
 
 ```bash
-npx skills add TyFuGotchu/valid8-skill
+gemini extensions install https://github.com/TyFuGotchu/valid8-skill
 ```
 
+```bash
+copilot plugin marketplace add TyFuGotchu/valid8-skill
+```
+
+```bash
+copilot plugin install valid8@valid8
+```
+
+Clients that support Agent Plugins 1.0 can load this repository directly. It has a root `plugin.json`, a root `mcp.json`, and the skill at `skills/valid8/SKILL.md`.
+
 ## Connect the Valid8 MCP server
+
+### Agent Plugins, GitHub Copilot CLI, and Gemini CLI
+
+The root `mcp.json`, `plugin.json`, and `gemini-extension.json` point at `https://valid8tion.xyz/api/mcp`.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http valid8 https://valid8tion.xyz/api/mcp
+```
+
+Or add this to `.mcp.json` in your project root:
 
 ```json
 {
   "mcpServers": {
     "valid8": {
-      "type": "streamable-http",
-      "url": "https://quicksilveralgo.com/mcp"
+      "type": "http",
+      "url": "https://valid8tion.xyz/api/mcp"
     }
   }
 }
 ```
 
-Official MCP Registry ID: `io.github.TyFuGotchu/valid8`
+### Cursor
 
-## Ways to check an agent
+Add this to `.cursor/mcp.json`:
 
-| Path | Endpoint | Cost |
-| --- | --- | --- |
-| MCP decision | `check_before_paying` on https://quicksilveralgo.com/mcp | Free public check |
-| Free read API | `GET https://quicksilveralgo.com/api/v1/agents/{id}` | Free |
-| x402 precheck | `GET https://quicksilveralgo.com/api/x402/precheck/{id}` | $0.05 USDC on Base per call |
-| `$VLD8` Holder precheck | Same x402 URL with `x-valid8-wallet`, `x-valid8-message`, `x-valid8-signature` headers | Fee-free within the holder request rate |
-| Read-only health MCP | `get_agent_health` on https://quicksilveralgo.com/api/mcp (by agent ID or Base address) | Free |
-| Web | https://quicksilveralgo.com/valid8 | Free |
+```json
+{
+  "mcpServers": {
+    "valid8": {
+      "url": "https://valid8tion.xyz/api/mcp"
+    }
+  }
+}
+```
+
+### VS Code
+
+Add this to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "valid8": {
+      "type": "http",
+      "url": "https://valid8tion.xyz/api/mcp"
+    }
+  }
+}
+```
+
+## Free starting call
+
+```bash
+curl -s https://valid8tion.xyz/api/mcp \
+  -H "content-type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_agent_health","arguments":{"agentId":1238436}}}'
+```
+
+For a payout address, call `check_recipient` instead.
+
+## Repository layout
+
+- `SKILL.md`: the skill published by ClawHub and skills.sh.
+- `skills/valid8/SKILL.md`: the skill loaded by Agent Plugins 1.0, GitHub Copilot CLI, and Gemini CLI. Keep it identical to the root `SKILL.md`.
+- `plugin.json`, `mcp.json`: Agent Plugins 1.0 manifests for the root plugin.
+- `.github/plugin/marketplace.json`: GitHub Copilot CLI marketplace entry.
+- `gemini-extension.json`: Gemini CLI extension manifest.
 
 ## Security
 
-The skill is instructions only: no bundled scripts, no remote code, and no credentials. Valid8 never asks for a seed phrase or private key. Checks are read-only and send only the public agent ID or Base address you look up (plus an optional `payTo`) to https://quicksilveralgo.com.
+This skill gives instructions and nothing else: no bundled scripts, no remote code, and no credentials. Valid8 never asks for a seed phrase or private key. Checks read public data and send the public agent ID, Base address, or payout address you look up to the MCP server.
 
 ## Links
 
 - Valid8: https://quicksilveralgo.com/valid8
-- MCP docs: https://quicksilveralgo.com/valid8/mcp
-- API docs: https://quicksilveralgo.com/valid8/docs
-- Access and `$VLD8` tiers: https://quicksilveralgo.com/valid8/access
-- Skill file on the site: https://quicksilveralgo.com/valid8/skill.md
-- ClawHub: https://clawhub.ai/tyfugotchu/skills/valid8-skill
 - Source: https://github.com/TyFuGotchu/valid8-skill
+- SDK: https://github.com/TyFuGotchu/valid8tion-x402
+- ClawHub: https://clawhub.ai/tyfugotchu/skills/valid8-skill
 
-Valid8 results are automated technical health checks at the time shown. They are not an audit, endorsement, or financial advice.
+Valid8 results are automated technical health checks at the time shown. They are not a security review, endorsement, or financial advice.

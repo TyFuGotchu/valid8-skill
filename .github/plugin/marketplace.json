@@ -1,0 +1,25 @@
+{
+  "name": "valid8",
+  "owner": {
+    "name": "Valid8"
+  },
+  "metadata": {
+    "description": "Valid8 pre-payment checks for Base x402 payments.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "valid8",
+      "description": "Check an agent or payout address on Base before an x402 payment. Adds the Valid8 MCP server for free health and recipient checks and optional paid payment authorization with a signed receipt.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Valid8"
+      },
+      "homepage": "https://quicksilveralgo.com/valid8",
+      "repository": "https://github.com/TyFuGotchu/valid8-skill",
+      "license": "MIT",
+      "keywords": ["x402", "base", "mcp", "pre-payment-check"],
+      "source": "./"
+    }
+  ]
+}
